@@ -653,8 +653,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Magic Link Support: Auto-detect ?code=... or ?rsvp=... in the URL
+  const RSVP_CLOSED = true;
+
   function checkUrlForMagicLink() {
     try {
+      if (RSVP_CLOSED) {
+        if (window.location.hash === "#rsvp") {
+          setTimeout(() => {
+            const rsvpSection = document.getElementById("rsvp");
+            if (rsvpSection) rsvpSection.scrollIntoView({ behavior: "smooth" });
+          }, 500);
+        }
+        return;
+      }
       const urlParams = new URLSearchParams(window.location.search);
       const codeParam = urlParams.get("code") || urlParams.get("rsvp") || urlParams.get("passcode") || urlParams.get("inv");
 

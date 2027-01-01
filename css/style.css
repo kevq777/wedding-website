@@ -1811,6 +1811,51 @@ nav.scrolled {
   position: relative;
 }
 
+.rsvp-closed-box {
+  text-align: center;
+}
+
+.rsvp-closed-crest {
+  margin: 0 auto 20px;
+}
+
+.rsvp-closed-crest img {
+  height: 54px;
+  width: auto;
+  opacity: 0.85;
+}
+
+.rsvp-closed-content h3 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--text-charcoal);
+  margin: 0 0 14px;
+}
+
+.rsvp-closed-content p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  max-width: 540px;
+  margin: 0 auto 14px;
+}
+
+.rsvp-closed-contact {
+  font-size: 0.9rem !important;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--gold-border-subtle);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin: 22px auto 28px !important;
+}
+
+.rsvp-closed-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .rsvp-deadline {
   text-align: center;
   font-size: 0.88rem;

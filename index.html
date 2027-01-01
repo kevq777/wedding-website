@@ -123,7 +123,7 @@
 
       <!-- Hero Call-to-Action Group -->
       <div class="hero-actions">
-        <a href="#rsvp" class="btn-gold">RSVP to Celebrate</a>
+        <a href="#celebration" class="btn-gold">Celebration Details</a>
         
         <!-- Save to Calendar Dropdown -->
         <div class="calendar-dropdown" id="calendarDropdown">
@@ -1039,7 +1039,7 @@
   <!-- ================= 3. THE CELEBRATION (WHITE WEDDING) ================= -->
   <section id="celebration">
     <div class="section-header reveal-on-scroll">
-      <span class="section-eyebrow">Kindly Confirm Attendance</span>
+      <span class="section-eyebrow">Counting Down to Forever</span>
       <h2>The Wedding Celebration</h2>
       <p class="section-subtext">A day of sacred matrimony, coastal elegance, and spirited celebration with our dearest loved ones.</p>
       <div class="gold-divider"><div class="gold-divider-diamond"></div></div>
@@ -1074,10 +1074,10 @@
 
         <div class="attendance-cta-box">
           <p class="attendance-cta-text">
-            To assist us in curating an unforgettable experience for all our guests, please take a moment to confirm whether you will be celebrating with us in person.
+            Our RSVP period has now closed as we finalize arrangements with Labadi Beach Hotel. Thank you to everyone who has confirmed — we cannot wait to celebrate with you!
           </p>
-          <a href="#rsvp" class="btn-gold" style="padding: 14px 38px; font-size: 0.85rem; letter-spacing: 0.16em; display: inline-block;">Confirm Your Attendance</a>
-          <span class="attendance-deadline-note">Kindly RSVP by 23rd December 2026</span>
+          <a href="#venues" class="btn-gold" style="padding: 14px 38px; font-size: 0.85rem; letter-spacing: 0.16em; display: inline-block;">View Venue &amp; Directions</a>
+          <span class="attendance-deadline-note">RSVPs Closed &bull; See You on 9th January 2027</span>
         </div>
       </div>
     </div>
@@ -1789,7 +1789,7 @@
         </button>
         <div class="faq-answer">
           <p>
-            Detailed event timings and the full order of events are currently being finalized and will be shared with all confirmed guests closer to the date. Please ensure you have confirmed your attendance via the RSVP form so we can provide you with the finalized schedule and guest itinerary.
+            Detailed event timings and the full order of events are being shared directly with all confirmed guests ahead of the celebration. If you have any questions about the schedule, please reach out to Kevin or Shannel directly.
           </p>
         </div>
       </div>
@@ -1803,7 +1803,7 @@
         <div class="faq-answer">
           <p>
             While we love your little ones, our celebration is primarily geared toward adults. We are making special exceptions for close family and guests traveling with children.<br><br>
-            Please <strong>message us privately via WhatsApp or call</strong> prior to submitting your RSVP so we can arrange appropriate seating and meals with the venue.
+            Please <strong>message us privately via WhatsApp or call</strong> if you have any questions regarding seating or meals for your family.
           </p>
         </div>
       </div>
@@ -1811,12 +1811,12 @@
       <!-- FAQ 3 -->
       <div class="faq-item">
         <button class="faq-question" type="button">
-          <span>When is the RSVP confirmation deadline?</span>
+          <span>Are RSVPs still open?</span>
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer">
           <p>
-            Please confirm your attendance no later than <strong>23rd December 2026</strong> using the RSVP form below. Final catering orders and seating charts must be finalized with the hotel immediately after this date.
+            Our RSVP window has now closed so that final catering orders and guest arrangements can be finalized with Labadi Beach Hotel. If you have an urgent update regarding your existing RSVP, please reach out directly to Kevin or Shannel via WhatsApp.
           </p>
         </div>
       </div>
@@ -1862,118 +1862,35 @@
     </div>
   </section>
 
-  <!-- ================= 10. RSVP SECTION ================= -->
+  <!-- ================= 10. RSVP SECTION (CLOSED) ================= -->
   <section id="rsvp">
     <div class="section-header reveal-on-scroll">
-      <span class="section-eyebrow">Kindly Confirm</span>
-      <h2>RSVP — Join Our Celebration</h2>
-      <p class="section-subtext">We cannot wait to celebrate our union with you in Accra.</p>
+      <span class="section-eyebrow">Guest List Finalized</span>
+      <h2>RSVPs Are Now Closed</h2>
+      <p class="section-subtext">We cannot wait to celebrate our union with you in Accra on Saturday, 9th January 2027.</p>
       <div class="gold-divider"><div class="gold-divider-diamond"></div></div>
     </div>
 
-    <div class="rsvp-box reveal-on-scroll">
+    <div class="rsvp-box rsvp-closed-box reveal-on-scroll">
       <div class="rsvp-deadline">
-        <span>Kindly RSVP by 23rd December 2026</span>
+        <span>RSVPs Officially Closed</span>
       </div>
 
-      <!-- Passcode Verification Gate -->
-      <div class="rsvp-passcode-block" id="rsvpPasscodeBlock">
-        <span class="section-eyebrow" style="font-size: 0.76rem; letter-spacing: 0.2em;">Exclusive Invitation Verification</span>
-        <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--text-charcoal); margin: 8px 0 12px;">Enter Your Invitation Passcode</h3>
-        <p>Please enter the unique invitation code provided on your personal card or message to unlock your RSVP.</p>
-        <div class="rsvp-code-input-row">
-          <input type="text" id="rsvpCodeInput" placeholder="e.g. KS-SOLO" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="characters" />
-          <button type="button" class="btn-gold" id="verifyRsvpCodeBtn">Verify Invitation</button>
+      <div class="rsvp-closed-content">
+        <div class="rsvp-closed-crest" aria-hidden="true">
+          <img src="assets/images/ks-crest-charcoal.png" alt="" />
         </div>
-        <div id="rsvpStatusMsg" class="rsvp-status-msg" role="alert"></div>
-      </div>
-
-      <!-- Unlocked Dynamic RSVP Form (Hidden until valid passcode verified) -->
-      <form id="rsvpForm" class="rsvp-unlocked-fields">
-        <input type="hidden" id="verifiedCode" name="verifiedCode" />
-        <input type="hidden" id="verifiedTier" name="verifiedTier" />
-
-        <!-- Anti-Spam Security Honeypot (Traps automated bots, invisible to legitimate guests) -->
-        <div class="rsvp-security-guard" aria-hidden="true">
-          <label for="weddingWebsiteSecurityCheck">Security verification — please leave empty</label>
-          <input type="text" id="weddingWebsiteSecurityCheck" name="wedding_website_security_check" value="" tabindex="-1" autocomplete="new-password" />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group" id="fullNameGroup">
-            <label for="fullName">Full Name <span class="required-mark" title="Mandatory Field">*</span></label>
-            <input type="text" id="fullName" required placeholder="e.g. Samuel Mensah" />
-            <div class="form-error-hint">Please enter your full name.</div>
-          </div>
-          <div class="form-group" id="emailGroup">
-            <label for="email">Email Address <span class="required-mark" title="Mandatory Field">*</span></label>
-            <input type="email" id="email" required placeholder="name@domain.com" />
-            <div class="form-error-hint">Please enter a valid email address.</div>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group" id="phoneGroup">
-            <label for="phone">WhatsApp / Phone Number <span class="required-mark" title="Mandatory Field">*</span></label>
-            <input type="tel" id="phone" required placeholder="+233 / +44 / +1 ..." />
-            <div class="form-error-hint">Please enter your contact phone / WhatsApp number.</div>
-          </div>
-          <div class="form-group" id="ceremoniesGroup">
-            <label for="ceremonies">Attendance Status <span class="required-mark" title="Mandatory Field">*</span></label>
-            <select id="ceremonies" required>
-              <option value="" disabled selected>Please select your attendance</option>
-              <option value="Joyfully Attending Full Day">Joyfully Attending Full Celebration (Ceremony &amp; Reception)</option>
-              <option value="Attending Ceremony Only">Attending Ceremony Only</option>
-              <option value="Attending Reception Only">Attending Reception Only</option>
-              <option value="Regretfully Declining">Regretfully Declining from Afar</option>
-            </select>
-            <div class="form-error-hint">Please select your attendance status.</div>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group" id="partySizeContainer">
-            <label for="guestCount">Total Number in Party</label>
-            <input type="number" id="guestCount" min="1" max="1" value="1" required />
-          </div>
-          <div class="form-group">
-            <label for="dietary">Dietary Preferences / Allergies</label>
-            <input type="text" id="dietary" placeholder="e.g. Vegetarian, Halal, Shellfish allergy, None" />
-          </div>
-        </div>
-
-        <!-- Dynamic Accompanying Guests Field (Shown only when party > 1) -->
-        <div class="form-group rsvp-dynamic-field" id="accompanyingNamesGroup">
-          <label id="accompanyingNamesLabel" for="accompanyingNames">Accompanying Guest Name(s) <span class="required-mark" title="Mandatory Field">*</span></label>
-          <input type="text" id="accompanyingNames" placeholder="Please enter full name(s)" />
-          <small id="accompanyingNamesHelp" style="color: var(--text-muted); font-size: 0.78rem; margin-top: 4px; display: block;">
-            Please provide the full legal name(s) of your accompanying guest(s) for the guest list.
-          </small>
-          <div class="form-error-hint">Please provide the name(s) of your accompanying guest(s).</div>
-        </div>
-
-        <div class="form-group">
-          <label for="message">A Personal Note for Kevin & Shannel</label>
-          <textarea id="message" rows="3" placeholder="Share a blessing, memory, or note of encouragement..."></textarea>
-        </div>
-
-        <div id="rsvpFormErrorMsg" class="rsvp-form-error-msg" role="alert"></div>
-
-        <button type="submit" class="btn-gold" id="rsvpSubmitBtn" style="width: 100%; margin-top: 8px;">
-          Send RSVP Confirmation
-        </button>
-      </form>
-
-      <!-- RSVP Confirmation Screen (Revealed on submission) -->
-      <div id="rsvpSuccess">
-        <span class="section-eyebrow" style="font-size: 0.76rem; letter-spacing: 0.2em; color: var(--gold-primary);">Confirmation Registered</span>
-        <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--text-charcoal); margin: 8px 0 12px;">Thank You!</h3>
-        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem;">
-          Your RSVP response has been registered. We are deeply touched and can’t wait to celebrate with you on 9th January 2027!
+        <h3>Thank You for Responding</h3>
+        <p>
+          Our RSVP window has officially closed as we put the finishing touches on our celebration at Labadi Beach Hotel. We are deeply grateful to everyone who has confirmed and cannot wait to celebrate this sacred day with you.
         </p>
-        <div id="rsvpConfirmationSummary" class="rsvp-summary-card"></div>
-        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <button type="button" class="btn-outline" id="resetRsvpBtn">Submit Another Response</button>
+        <p class="rsvp-closed-contact">
+          If you have an urgent update regarding your existing RSVP or any last-minute questions, please reach out directly to <strong>Kevin or Shannel via WhatsApp</strong>.
+        </p>
+        <div class="rsvp-closed-links">
+          <a href="#venues" class="btn-gold">Venue &amp; Directions</a>
+          <a href="#dresscode" class="btn-outline">Dress Code</a>
+          <a href="#registry" class="btn-outline">Gifts &amp; MoMo</a>
         </div>
       </div>
     </div>
