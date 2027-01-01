@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Entry Pass | Kevin &amp; Shannel — 9th January 2027</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="js/vendor/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #111614;
+      --alabaster: #FAF7F2;
+      --card: #FFFFFF;
+      --gold: #C5A059;
+      --gold-deep: #9A7730;
+      --gold-soft: #E8DEC8;
+      --charcoal: #1A1918;
+      --muted: #5E5A52;
+      --subtle: #8C867B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1D2A23 0%, #0E1210 100%);
+      color: var(--charcoal);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .pass-shell {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .pass-card {
+      background: var(--alabaster);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .pass-top-bar {
+      background: linear-gradient(135deg, #0D1C15 0%, #162B21 100%);
+      color: #FAF7F2;
+      text-align: center;
+      padding: 26px 22px 22px;
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .pass-crest {
+      height: 54px;
+      width: auto;
+      margin-bottom: 10px;
+    }
+
+    .pass-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #E8C88B;
+      margin-bottom: 6px;
+    }
+
+    .pass-couple {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.75rem;
+      margin: 0;
+      color: #FFFFFF;
+      font-weight: 400;
+    }
+
+    .pass-couple span {
+      color: var(--gold);
+      font-size: 1.45rem;
+    }
+
+    .pass-body {
+      padding: 26px 24px 22px;
+      text-align: center;
+    }
+
+    .admit-pill {
+      display: inline-block;
+      background: #1A1918;
+      color: #E8C88B;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .guest-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      color: var(--charcoal);
+      margin: 0 0 6px;
+    }
+
+    .guest-accompanying {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .guest-accompanying strong {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .attendance-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      background: #F4EDE0;
+      border: 1px solid var(--gold-soft);
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Perforated ticket divider */
+    .ticket-divider {
+      position: relative;
+      height: 24px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: #111714;
+      border-radius: 50%;
+      top: 1px;
+    }
+    .ticket-divider::before { left: -12px; border-right: 1.5px solid var(--gold); }
+    .ticket-divider::after { right: -12px; border-left: 1.5px solid var(--gold); }
+    .ticket-dashed {
+      width: 100%;
+      border-top: 1.5px dashed #D7C6A3;
+      margin: 0 14px;
+    }
+
+    .qr-section {
+      padding: 12px 24px 24px;
+      text-align: center;
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #FFFFFF;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      margin-bottom: 12px;
+    }
+
+    #qrMount canvas, #qrMount img {
+      display: block;
+      width: 196px;
+      height: 196px;
+    }
+
+    .pass-id-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .scan-hint {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      margin: 6px 0 18px;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid var(--gold-soft);
+      padding-top: 16px;
+      text-align: left;
+    }
+
+    .event-cell span {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .event-cell strong {
+      font-size: 0.86rem;
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #C5A059 0%, #A9833A 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(197, 160, 89, 0.28);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F3EAD8;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .error-card {
+      background: var(--alabaster);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+    .error-card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 10px 0 8px;
+    }
+    .error-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="pass-shell" id="passShell">
+    <div class="pass-card" id="passCard" style="display:none;">
+      <div class="pass-top-bar">
+        <img src="assets/images/ks-crest-gold.png" alt="K&amp;S Monogram Crest" class="pass-crest" id="crestImg" crossorigin="anonymous" />
+        <div class="pass-eyebrow">Official Wedding Entry Pass</div>
+        <h1 class="pass-couple">Kevin <span>&amp;</span> Shannel</h1>
+      </div>
+
+      <div class="pass-body">
+        <div class="admit-pill" id="admitPill">Admit One</div>
+        <h2 class="guest-name" id="guestName">—</h2>
+        <p class="guest-accompanying" id="guestAccompanying" style="display:none;"></p>
+        <div class="attendance-tag" id="attendanceTag">Full Celebration</div>
+      </div>
+
+      <div class="ticket-divider"><div class="ticket-dashed"></div></div>
+
+      <div class="qr-section">
+        <div class="qr-frame">
+          <div id="qrMount"></div>
+        </div>
+        <div class="pass-id-text" id="passIdText">PASS ID: KS-000</div>
+        <p class="scan-hint">Please present this QR code to our ushers upon arrival at the entrance.</p>
+
+        <div class="event-grid">
+          <div class="event-cell">
+            <span>Date</span>
+            <strong>Sat, 9th Jan 2027</strong>
+          </div>
+          <div class="event-cell">
+            <span>Venue</span>
+            <strong>Labadi Beach Hotel</strong>
+          </div>
+          <div class="event-cell">
+            <span>Location</span>
+            <strong>Accra, Ghana</strong>
+          </div>
+          <div class="event-cell">
+            <span>Attire</span>
+            <strong>Tropical Garden Glamour</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" id="passActions" style="display:none;">
+      <button type="button" class="btn-primary" id="savePassBtn">Save Pass to Photos (PNG)</button>
+      <div class="btn-row">
+        <a href="https://maps.google.com/?q=Labadi+Beach+Hotel+Accra" target="_blank" rel="noopener noreferrer" class="btn-secondary">Venue Directions ↗</a>
+        <a href="index.html" class="btn-secondary">Wedding Website</a>
+      </div>
+    </div>
+
+    <div class="error-card" id="errorCard" style="display:none;">
+      <img src="assets/images/ks-crest-charcoal.png" alt="K&amp;S Crest" style="height:50px;" />
+      <h2>Entry Pass Link Invalid</h2>
+      <p>We couldn't load your personalized entry pass from this link. Please tap the full link sent to you by Kevin &amp; Shannel on WhatsApp, or contact them directly.</p>
+      <a href="index.html" class="btn-primary" style="display:inline-block; text-decoration:none; width:auto; padding:12px 24px;">Return to Wedding Website</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SEAT_WORDS = { 1: "ADMIT ONE", 2: "ADMIT TWO", 3: "ADMIT THREE", 4: "ADMIT FOUR", 5: "ADMIT FIVE" };
+      let currentPass = null;
+      let qrMatrix = null;
+
+      function decodeToken(tok) {
+        let b64 = tok.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder("utf-8").decode(bytes);
+        return JSON.parse(jsonStr);
+      }
+
+      function renderQR(canvas, text, size) {
+        const qr = qrcode(0, "Q");
+        qr.addData(text);
+        qr.make();
+        qrMatrix = qr;
+        const count = qr.getModuleCount();
+        const margin = 2;
+        const total = count + margin * 2;
+        const cell = size / total;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#141414";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              const x = Math.floor((c + margin) * cell);
+              const y = Math.floor((r + margin) * cell);
+              const w = Math.ceil((c + margin + 1) * cell) - x;
+              const h = Math.ceil((r + margin + 1) * cell) - y;
+              ctx.fillRect(x, y, w, h);
+            }
+          }
+        }
+      }
+
+      function showError() {
+        document.getElementById("errorCard").style.display = "block";
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const tok = params.get("t");
+        if (!tok) { showError(); return; }
+        const data = decodeToken(tok);
+        if (!data || !data.id || !data.n) { showError(); return; }
+
+        currentPass = {
+          id: String(data.id),
+          name: String(data.n),
+          accompanying: data.a ? String(data.a) : "",
+          seats: Number(data.s) || 1,
+          attendance: data.t ? String(data.t) : "Full Day"
+        };
+
+        document.getElementById("admitPill").textContent =
+          SEAT_WORDS[currentPass.seats] || `ADMIT ${currentPass.seats} GUESTS`;
+        document.getElementById("guestName").textContent = currentPass.name;
+        if (currentPass.accompanying) {
+          const accEl = document.getElementById("guestAccompanying");
+          accEl.innerHTML = `Accompanying: <strong>${currentPass.accompanying.replace(/</g, "&lt;")}</strong>`;
+          accEl.style.display = "block";
+        }
+        const attLabel = currentPass.attendance === "Full Day"
+          ? "Full Celebration (Ceremony & Reception)"
+          : currentPass.attendance;
+        document.getElementById("attendanceTag").textContent = attLabel;
+        document.getElementById("passIdText").textContent = `PASS ID: ${currentPass.id}`;
+
+        const qrCanvas = document.createElement("canvas");
+        renderQR(qrCanvas, currentPass.id, 392);
+        document.getElementById("qrMount").appendChild(qrCanvas);
+
+        document.getElementById("passCard").style.display = "block";
+        document.getElementById("passActions").style.display = "grid";
+      } catch (e) {
+        console.error("Pass parse error:", e);
+        showError();
+        return;
+      }
+
+      // Generate downloadable high-res PNG pass directly on Canvas (works offline on iOS/Android/Desktop)
+      document.getElementById("savePassBtn").addEventListener("click", async () => {
+        if (!currentPass || !qrMatrix) return;
+        const btn = document.getElementById("savePassBtn");
+        btn.textContent = "Preparing Pass Image...";
+        try {
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          const W = 1080, H = 1660;
+          const cv = document.createElement("canvas");
+          cv.width = W; cv.height = H;
+          const ctx = cv.getContext("2d");
+
+          // Alabaster background
+          ctx.fillStyle = "#FAF7F2";
+          ctx.fillRect(0, 0, W, H);
+
+          // Top deep emerald header
+          const grad = ctx.createLinearGradient(0, 0, W, 380);
+          grad.addColorStop(0, "#0D1C15");
+          grad.addColorStop(1, "#162B21");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, 370);
+
+          // Gold border frame
+          ctx.strokeStyle = "#C5A059";
+          ctx.lineWidth = 5;
+          ctx.strokeRect(20, 20, W - 40, H - 40);
+          ctx.fillStyle = "#C5A059";
+          ctx.fillRect(20, 368, W - 40, 5);
+
+          // Crest image
+          const crest = document.getElementById("crestImg");
+          if (crest && crest.complete && crest.naturalWidth > 0) {
+            const ch = 128;
+            const cw = crest.naturalWidth * (ch / crest.naturalHeight);
+            ctx.drawImage(crest, (W - cw) / 2, 54, cw, ch);
+          }
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#E8C88B";
+          ctx.font = "600 22px Cinzel, serif";
+          ctx.fillText("OFFICIAL WEDDING ENTRY PASS", W / 2, 232);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "italic 66px 'Playfair Display', Georgia, serif";
+          ctx.fillText("Kevin & Shannel", W / 2, 314);
+
+          // Admit pill
+          const admitText = SEAT_WORDS[currentPass.seats] || `ADMIT ${currentPass.seats} GUESTS`;
+          ctx.fillStyle = "#1A1918";
+          ctx.beginPath();
+          ctx.roundRect(W / 2 - 170, 422, 340, 56, 28);
+          ctx.fill();
+          ctx.strokeStyle = "#C5A059";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#E8C88B";
+          ctx.font = "600 22px Cinzel, serif";
+          ctx.fillText(admitText, W / 2, 458);
+
+          // Guest Name (wrap if long)
+          ctx.fillStyle = "#1A1918";
+          ctx.font = "600 56px 'Playfair Display', Georgia, serif";
+          let y = 556;
+          const words = currentPass.name.split(" ");
+          let line = "";
+          for (const w of words) {
+            const test = line ? line + " " + w : w;
+            if (ctx.measureText(test).width > W - 140 && line) {
+              ctx.fillText(line, W / 2, y);
+              y += 66;
+              line = w;
+            } else {
+              line = test;
+            }
+          }
+          ctx.fillText(line, W / 2, y);
+          y += 48;
+
+          if (currentPass.accompanying) {
+            ctx.fillStyle = "#5E5A52";
+            ctx.font = "500 28px 'Plus Jakarta Sans', sans-serif";
+            const accText = "With: " + currentPass.accompanying;
+            ctx.fillText(accText.length > 52 ? accText.slice(0, 50) + "…" : accText, W / 2, y);
+            y += 46;
+          }
+
+          // Attendance badge
+          const attLabel = currentPass.attendance === "Full Day"
+            ? "FULL CELEBRATION (CEREMONY & RECEPTION)"
+            : currentPass.attendance.toUpperCase();
+          ctx.fillStyle = "#9A7730";
+          ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText(attLabel, W / 2, y + 14);
+
+          // Dashed divider
+          ctx.save();
+          ctx.strokeStyle = "#D7C6A3";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([12, 10]);
+          ctx.beginPath();
+          ctx.moveTo(60, 770);
+          ctx.lineTo(W - 60, 770);
+          ctx.stroke();
+          ctx.restore();
+
+          // QR Card white box
+          const qrSize = 440;
+          const qrX = (W - qrSize) / 2;
+          const qrY = 825;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(qrX - 24, qrY - 24, qrSize + 48, qrSize + 48);
+          ctx.strokeStyle = "#E8DEC8";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(qrX - 24, qrY - 24, qrSize + 48, qrSize + 48);
+
+          const tmpQr = document.createElement("canvas");
+          renderQR(tmpQr, currentPass.id, qrSize);
+          ctx.drawImage(tmpQr, qrX, qrY);
+
+          ctx.fillStyle = "#9A7730";
+          ctx.font = "700 28px Cinzel, serif";
+          ctx.fillText("PASS ID: " + currentPass.id, W / 2, 1345);
+
+          ctx.fillStyle = "#6E685E";
+          ctx.font = "400 24px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText("Present this pass to our ushers at the entrance", W / 2, 1392);
+
+          // Footer details
+          ctx.strokeStyle = "#E8DEC8";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(100, 1445);
+          ctx.lineTo(W - 100, 1445);
+          ctx.stroke();
+
+          ctx.fillStyle = "#1A1918";
+          ctx.font = "600 28px Cinzel, serif";
+          ctx.fillText("SATURDAY, 9TH JANUARY 2027", W / 2, 1506);
+          ctx.fillStyle = "#9A7730";
+          ctx.font = "500 25px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText("Labadi Beach Hotel • Accra, Ghana", W / 2, 1554);
+
+          const link = document.createElement("a");
+          link.download = `KS-Wedding-Pass-${currentPass.id}.png`;
+          link.href = cv.toDataURL("image/png");
+          link.click();
+          btn.textContent = "Pass Saved ✓";
+          setTimeout(() => btn.textContent = "Save Pass to Photos (PNG)", 2500);
+        } catch (err) {
+          console.error(err);
+          btn.textContent = "Take a Screenshot to Save";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

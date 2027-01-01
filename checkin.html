@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Protocol &amp; Usher Check-In | Kevin &amp; Shannel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0D1C15" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="js/vendor/html5-qrcode.min.js" defer></script>
+  <script src="js/checkin.js" defer></script>
+  <style>
+    :root {
+      --emerald-dark: #0D1C15;
+      --emerald-mid: #162B21;
+      --alabaster: #FAF7F2;
+      --card: #FFFFFF;
+      --gold: #C5A059;
+      --gold-light: #E8C88B;
+      --gold-deep: #9A7730;
+      --gold-border: #E8DEC8;
+      --charcoal: #1A1918;
+      --muted: #5E5A52;
+      --subtle: #8C867B;
+      --green: #1B7A46;
+      --green-bg: #ECF8F1;
+      --green-border: #B5E0C7;
+      --amber: #B26A00;
+      --amber-bg: #FFF7E6;
+      --amber-border: #F2D399;
+      --red: #B83232;
+      --red-bg: #FDECEC;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--alabaster);
+      color: var(--charcoal);
+      min-height: 100vh;
+    }
+
+    /* ===== PIN LOCK SCREEN ===== */
+    .pin-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: radial-gradient(circle at top, #183024 0%, #0A140F 100%);
+      color: #FAF7F2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .pin-screen.hidden { display: none; }
+
+    .pin-box {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+    .pin-crest {
+      height: 56px;
+      margin-bottom: 12px;
+    }
+    .pin-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .pin-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+    .pin-sub {
+      color: #B9C4BC;
+      font-size: 0.85rem;
+      margin: 0 0 24px;
+    }
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: transparent;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .pin-dot.filled {
+      background: var(--gold-light);
+      transform: scale(1.1);
+    }
+    .pin-error {
+      min-height: 22px;
+      font-size: 0.82rem;
+      color: #FF8E8E;
+      margin-bottom: 14px;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 270px;
+      margin: 0 auto;
+    }
+    .key-btn {
+      height: 62px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+    .key-btn:active {
+      background: rgba(197, 160, 89, 0.28);
+      transform: scale(0.95);
+    }
+    .key-btn.key-muted {
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+    }
+
+    /* ===== MAIN APP SHELL ===== */
+    .app-shell {
+      display: none;
+      padding-bottom: 84px;
+    }
+    .app-shell.active { display: block; }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-mid) 100%);
+      color: #FAF7F2;
+      padding: 14px 16px 14px;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    }
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img { height: 34px; }
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sync-pill {
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #E2ECE6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+    .sync-pill.offline .sync-dot { background: #FBBF24; }
+    .sync-pill.local .sync-dot { background: #93C5FD; }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FAF7F2;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Live Counter Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .stat-val small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+    }
+    .stat-lbl {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B9C8BE;
+      margin-top: 2px;
+    }
+    .progress-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #5EEAD4);
+      transition: width 0.35s ease;
+    }
+
+    /* Main Content */
+    .main-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-scan {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #C5A059 0%, #A9833A 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(197, 160, 89, 0.25);
+    }
+    .btn-walkin {
+      padding: 14px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--charcoal);
+      background: var(--charcoal);
+      color: #FAF7F2;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 14px 44px 14px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--charcoal);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: #EFECE6;
+      color: var(--muted);
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+    }
+    .search-clear.visible { display: block; }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .f-chip {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .f-chip.active {
+      background: var(--emerald-dark);
+      color: var(--gold-light);
+      border-color: var(--emerald-dark);
+    }
+
+    /* Guest Cards */
+    .guest-list {
+      display: grid;
+      gap: 10px;
+    }
+    .g-card {
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .g-card.arrived-full {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .g-card.arrived-partial {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .g-info { flex: 1; min-width: 0; }
+    .g-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .g-id {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #F4EDE0;
+      color: var(--gold-deep);
+    }
+    .g-walkin-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #E0E7FF;
+      color: #3730A3;
+      text-transform: uppercase;
+    }
+    .g-att {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .g-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--charcoal);
+      line-height: 1.25;
+    }
+    .g-acc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+    .g-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .diet-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .time-pill {
+      font-size: 0.74rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Check-In Controls */
+    .g-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-checkin {
+      min-width: 112px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--emerald-dark);
+      background: var(--emerald-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-checkin.checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 3px 5px;
+    }
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: #F4EDE0;
+      color: var(--charcoal);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-val {
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+
+    /* ===== MODALS ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(10, 20, 15, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--alabaster);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    #qrReader {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      min-height: 240px;
+    }
+    .scan-result-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: #FFFFFF;
+      display: none;
+      text-align: center;
+    }
+    .scan-result-box.visible { display: block; }
+    .scan-result-box.status-ok { border-color: var(--green); background: var(--green-bg); }
+    .scan-result-box.status-warn { border-color: #F59E0B; background: var(--amber-bg); }
+    .scan-result-box.status-err { border-color: var(--red); background: var(--red-bg); }
+    .scan-status-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--green);
+      color: #fff;
+    }
+    .status-warn .scan-status-pill { background: var(--amber); }
+    .status-err .scan-status-pill { background: var(--red); }
+
+    .field { margin-bottom: 12px; text-align: left; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #FFFFFF;
+    }
+    .btn-full {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--emerald-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-full.gold {
+      background: linear-gradient(135deg, #C5A059 0%, #A9833A 100%);
+    }
+    .btn-full.outline {
+      background: #FFFFFF;
+      color: var(--charcoal);
+      border: 1.5px solid var(--gold-border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--emerald-dark);
+      color: #FAF7F2;
+      border: 1px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 950;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      transition: transform 0.22s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .g-card { flex-direction: column; align-items: stretch; }
+      .g-controls { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); }
+      .btn-checkin { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN LOCK SCREEN -->
+  <section class="pin-screen" id="pinScreen" aria-label="Usher PIN Authentication">
+    <div class="pin-box">
+      <img src="assets/images/ks-crest-gold.png" alt="K&amp;S Crest" class="pin-crest" />
+      <div class="pin-eyebrow">Protocol &amp; Usher Portal</div>
+      <h1 class="pin-title">Kevin &amp; Shannel</h1>
+      <p class="pin-sub">Enter the 4-digit usher PIN to unlock the live guest list.</p>
+
+      <div class="pin-dots" id="pinDots" aria-hidden="true">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="pin-error" id="pinError" role="alert"></div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-muted" data-key="clear">CLR</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-muted" data-key="back">&#9003;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CHECK-IN APP -->
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-row">
+          <div class="brand">
+            <img src="assets/images/ks-crest-gold.png" alt="K&amp;S" />
+            <div>
+              <div class="brand-title">Guest Check-In</div>
+              <div class="brand-sub">Labadi Beach Hotel &bull; 09.01.2027</div>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button type="button" class="sync-pill local" id="syncStatusBtn" title="Sync &amp; Settings">
+              <span class="sync-dot"></span>
+              <span id="syncStatusText">Offline Ready</span>
+            </button>
+            <button type="button" class="icon-btn" id="settingsBtn" title="Sync Settings &amp; Export" aria-label="Settings">&#9881;</button>
+            <button type="button" class="icon-btn" id="lockBtn" title="Lock Portal" aria-label="Lock">&#128274;</button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-tile">
+            <div class="stat-val"><span id="statArrivedGuests">0</span> <small>/ <span id="statTotalGuests">0</span></small></div>
+            <div class="stat-lbl">Guests Arrived</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val"><span id="statArrivedParties">0</span> <small>/ <span id="statTotalParties">0</span></small></div>
+            <div class="stat-lbl">Parties Checked In</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="statWalkIns">0</div>
+            <div class="stat-lbl">Walk-Ins Added</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <div class="cta-row">
+        <button type="button" class="btn-scan" id="openScannerBtn">
+          <span>&#128247;</span> Scan Entry Pass (QR)
+        </button>
+        <button type="button" class="btn-walkin" id="openWalkInBtn">
+          <span>+</span> Add Walk-In
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search guest name, plus-one, Pass ID (KS-042), or dietary..." autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="f-chip active" data-filter="all">All (<span id="cntAll">0</span>)</button>
+        <button type="button" class="f-chip" data-filter="pending">Not Arrived (<span id="cntPending">0</span>)</button>
+        <button type="button" class="f-chip" data-filter="arrived">Checked In (<span id="cntArrived">0</span>)</button>
+        <button type="button" class="f-chip" data-filter="partial">Partial (<span id="cntPartial">0</span>)</button>
+        <button type="button" class="f-chip" data-filter="dietary">Dietary (<span id="cntDietary">0</span>)</button>
+        <button type="button" class="f-chip" data-filter="walkins">Walk-Ins (<span id="cntWalkins">0</span>)</button>
+      </div>
+
+      <div class="guest-list" id="guestList"></div>
+    </main>
+  </div>
+
+  <!-- QR SCANNER MODAL -->
+  <div class="modal-backdrop" id="scannerModal" role="dialog" aria-modal="true" aria-label="Scan Guest Entry Pass">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Scan Digital Entry Pass</h3>
+        <button type="button" class="modal-close" id="closeScannerBtn" aria-label="Close scanner">&times;</button>
+      </div>
+      <div id="qrReader"></div>
+      <div id="scanResultBox" class="scan-result-box"></div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-full outline" id="resumeScanBtn" style="display:none;">Scan Next Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WALK-IN GUEST MODAL -->
+  <div class="modal-backdrop" id="walkInModal" role="dialog" aria-modal="true" aria-label="Add Walk-In Guest">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add Walk-In Guest</h3>
+        <button type="button" class="modal-close" id="closeWalkInBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="walkInForm">
+        <div class="field">
+          <label for="wiName">Guest Full Name *</label>
+          <input type="text" id="wiName" required placeholder="e.g. Uncle Kwame Mensah" />
+        </div>
+        <div class="field">
+          <label for="wiSeats">Number of Guests in Party *</label>
+          <input type="number" id="wiSeats" min="1" max="10" value="1" required />
+        </div>
+        <div class="field">
+          <label for="wiAcc">Accompanying Guest Name(s) (Optional)</label>
+          <input type="text" id="wiAcc" placeholder="e.g. Mrs. Mensah" />
+        </div>
+        <div class="field">
+          <label for="wiAtt">Attendance</label>
+          <select id="wiAtt">
+            <option value="Full Day">Full Celebration</option>
+            <option value="Ceremony Only">Ceremony Only</option>
+            <option value="Reception Only">Reception Only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wiDietary">Dietary Note (Optional)</label>
+          <input type="text" id="wiDietary" placeholder="e.g. Halal, Vegetarian" />
+        </div>
+        <button type="submit" class="btn-full gold">Add &amp; Check In Now ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SYNC SETTINGS & EXPORT MODAL -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="Multi-Device Sync Settings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Sync &amp; Usher Settings</h3>
+        <button type="button" class="modal-close" id="closeSettingsBtn" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0 0 14px; line-height:1.5;">
+        Connect your Google Sheet Web App URL to automatically sync check-ins and walk-ins across all usher phones in real time. Offline check-ins are queued and synced automatically once back online.
+      </p>
+      <div class="field">
+        <label for="usherLabelInput">This Device / Usher Label</label>
+        <input type="text" id="usherLabelInput" placeholder="e.g. Entrance Gate 1 / Usher Sarah" />
+      </div>
+      <div class="field">
+        <label for="syncUrlInput">Multi-Device Sync Web App URL</label>
+        <input type="url" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div style="display:grid; gap:10px; margin-top:14px;">
+        <button type="button" class="btn-full gold" id="saveSettingsBtn">Save &amp; Sync Now</button>
+        <button type="button" class="btn-full outline" id="exportCsvBtn">Download Live Attendance CSV</button>
+      </div>
+      <p id="syncMetaInfo" style="font-size:0.78rem; color:var(--subtle); text-align:center; margin:12px 0 0;"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</body>
+</html>
